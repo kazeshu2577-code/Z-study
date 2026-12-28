@@ -1,0 +1,6 @@
+Z-study includes unmodified model_quantized.onnx and tokenizer.json from
+Xenova/paraphrase-multilingual-MiniLM-L12-v2
+https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2
+Original model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+License: Apache License 2.0 (see LICENSE.txt).

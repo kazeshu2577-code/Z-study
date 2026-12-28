@@ -1,0 +1,20 @@
+(async()=>{
+const wait=(n=300)=>new Promise(r=>setTimeout(r,n)),el=s=>document.querySelector(s)
+if(!(await window.qj.loadData()).dataDir.includes('test-profile'))throw Error('test only')
+localStorage.setItem('qj-ai-config',JSON.stringify({baseUrl:'http://127.0.0.1:43891/v1',model:'test-local'}))
+el('.quest30 button.btn.ghost')?.click();await wait()
+el('[data-nav=mentor]').click();await wait(800)
+const input=el('.qj-ai-input')
+const clip=new DataTransfer()
+clip.setData('text/plain','请解释 α 和 β')
+input.dispatchEvent(new ClipboardEvent('paste',{clipboardData:clip,cancelable:true,bubbles:true}))
+await wait()
+const click=t=>[...document.querySelectorAll('.qj-ai-modal button')].find(b=>b.innerText.trim()===t).click()
+click('数学笔记');await wait();el('.qj-ai-send').click();await wait(950)
+const count=document.querySelectorAll('.qj-ai-answer .katex').length
+if(!count)throw Error('no math '+document.body.innerText.slice(-200))
+click('保存到…');await wait();click('存为新笔记');await wait()
+click('自然语言');await wait();el('.qj-ai-send').click();await wait(900)
+if(!el('.qj-ai-answer-body')?.innerText)throw Error('plain missing')
+return {count,input:input.value,plain:el('.qj-ai-answer-body')?.innerText}
+})()

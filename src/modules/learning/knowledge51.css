@@ -1,0 +1,10 @@
+.kb51 .kb-item51{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow-wrap:anywhere}
+.kb-item51>summary{cursor:pointer;display:flex;gap:12px;align-items:center}
+.kb-item51>summary>div{flex:1;min-width:0}
+.kb-item51>summary>div div{margin-top:5px;font-size:12px;color:var(--ink-3)}
+.kb-item51>summary>span{padding:5px 9px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:650}
+.kb-item51>summary>span[data-risk=true]{background:color-mix(in srgb,#d2944a 17%,transparent);color:var(--ink)}
+.kb-item51>summary::after{content:'＋';color:var(--ink-3)}
+.kb-item51[open]>summary::after{content:'−'}
+.kb-item51>.z-stack{padding-top:14px}
+.kb-item51 .btn{max-width:100%;white-space:normal;height:auto;min-height:30px;overflow-wrap:anywhere}

@@ -1,0 +1,34 @@
+﻿(async () => {
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const waitFor = async (fn, timeout = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < timeout) { try { const v = fn(); if (v) return v; } catch {} await sleep(150); } return null; };
+  const out = {};
+  [...document.querySelectorAll('.nav-item')].find(b => b.innerText.includes('课程表'))?.click(); await sleep(800);
+  out.before = (document.querySelector('.page-sub') || {}).innerText || '';
+  const resetBtn = [...document.querySelectorAll('button')].find(b => b.innerText.includes('恢复初始状态'));
+  out.resetBtn = !!resetBtn;
+  if (resetBtn) resetBtn.click();
+  await sleep(500);
+  const confirmBtn = [...document.querySelectorAll('button')].find(b => b.innerText.trim() === '清空并恢复');
+  out.confirmBtn = !!confirmBtn;
+  if (confirmBtn) confirmBtn.click();
+  await sleep(1000);
+  out.afterReset = (document.querySelector('.page-sub') || {}).innerText || '';
+  const ieBtn = [...document.querySelectorAll('button')].find(b => b.innerText.includes('导入 / 导出'));
+  if (ieBtn) ieBtn.click();
+  await waitFor(() => document.querySelector('.tt-ie-body'), 5000); await sleep(500);
+  [...document.querySelectorAll('button')].find(b => b.innerText.includes('读取剪贴板并识别课表'))?.click();
+  await waitFor(() => document.querySelector('.tt-preview'), 15000); await sleep(500);
+  out.preview = !!document.querySelector('.tt-preview');
+  out.previewTitle = (document.querySelector('.tt-preview-title') || {}).innerText || '';
+  const confirmImport = [...document.querySelectorAll('button')].find(b => b.innerText.includes('确认导入'));
+  out.confirmImport = confirmImport ? confirmImport.innerText.trim() : '';
+  if (confirmImport) confirmImport.click();
+  await sleep(1500);
+  out.after = (document.querySelector('.page-sub') || {}).innerText || '';
+  out.pageText = (document.querySelector('.tt-page') || {}).innerText?.slice(0, 1500) || '';
+  const d = await window.qj.loadData();
+  out.courses = (d.data?.courses || []).length;
+  out.periods = (d.data?.settings?.timetable?.periods || []).map(p => `${p.index}:${p.start}-${p.end}`);
+  out.courseSample = (d.data?.courses || []).slice(0, 6).map(c => `${c.name}|${c.teacher || ''}|${c.location || ''}|d${c.day}|p${c.startPeriod}-${c.endPeriod}|w${c.weeksStart}-${c.weeksEnd}|${c.parity}`);
+  return JSON.stringify(out);
+})()

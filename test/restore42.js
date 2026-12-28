@@ -1,0 +1,1 @@
+(async()=>{localStorage.removeItem("zstudy.interface");return 'reset fixture'})()

@@ -1,0 +1,1 @@
+﻿(async () => { const out = {}; const t=Date.now(); const st=await window.qj.runtimeStats(); out.ms1=Date.now()-t; out.items=st.items.length; const t2=Date.now(); await window.qj.runtimeStats(); out.ms2=Date.now()-t2; return JSON.stringify(out); })()

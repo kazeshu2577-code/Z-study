@@ -1,0 +1,14 @@
+.shelf51{margin-block:16px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 15%,transparent);display:grid;min-width:0;gap:11px;overflow-wrap:anywhere;font-size:13px;color:var(--ink)}
+.shelf51 small,.s51-db small{display:block;color:var(--ink-2);font-size:12px;line-height:1.65}
+.s51-db,.s51-tools,.s51-progress,.s51-models b{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.s51-db>svg{flex:none;color:var(--accent)}
+.s51-db div{flex:1;font-weight:600}.s51-db small{font-weight:400}
+.s51-msg{background:var(--surface);padding:10px 12px;border-radius:9px}.s51-msg[role=alert]{color:#c05c4b}
+.shelf51 summary{cursor:pointer;font-weight:600;padding-block:5px}.s51-progress progress{height:7px;flex:1;accent-color:var(--accent)}
+.s51-scan,.s51-models{background:var(--surface);border-radius:12px;padding:12px;display:grid;gap:8px}
+.s51-scroll{max-height:320px;overflow:auto;overscroll-behavior:contain}
+.s51-scroll label{cursor:pointer;display:grid;gap:11px;grid-template-columns:18px 54px 1fr auto;align-items:center;padding:9px 4px;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.s51-scroll input{accent-color:var(--accent)}
+.s51-scroll label:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.s51-scroll img,.s51-scroll video{width:54px;height:40px;object-fit:cover;border-radius:7px}
+.s51-models{margin-top:12px}.shelf51 details>small{margin:8px 0}

@@ -1,0 +1,1 @@
+﻿(async () => { const r = await window.qj.scanWallpaperFolder('__default__'); return JSON.stringify((r.entries||[]).map(e=>({k:e.kind,n:e.name.slice(0,36),note:e.note||'',low:!!e.lowRes,w:e.width||0}))); })()

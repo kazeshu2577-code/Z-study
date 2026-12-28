@@ -1,0 +1,25 @@
+html[data-hidden-tools~="split"] .topbar [data-desk="split"],
+html[data-hidden-tools~="float"] .topbar [data-desk="float"],
+html[data-hidden-tools~="commands"] .topbar [data-desk="commands"],
+html[data-hidden-tools~="ai"] .topbar [data-desk="ai"],
+html[data-hidden-tools~="search"] .topbar [data-desk="search"],
+html[data-hidden-tools~="quick"] .topbar [data-desk="quick"],
+html[data-hidden-tools~="date"] .topbar [data-desk="date"],
+html[data-hidden-tools~="theme"] .topbar [data-desk="theme"]{display:none!important}
+.desk51{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.desk51 small{color:var(--muted);line-height:1.65}
+.desk51 summary,.desk51 label{cursor:pointer;font-weight:550}
+.desk51 label{display:inline-flex;gap:8px;align-items:center}
+.desk51 input{accent-color:var(--accent)}
+.desk51-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:10px;padding:14px 0}
+@media (prefers-reduced-motion:no-preference){
+ .app-shell .btn,.app-shell .icon-btn,.qj-nav-item{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+ .app-shell .btn:active:not(:disabled),.app-shell .icon-btn:active:not(:disabled){transform:translateY(1px)}
+}
+:where(button,summary,[role=button]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.qj-settings .fold51[open]>summary{margin-bottom:14px}
+.qj-settings .fold51>summary{cursor:pointer}
+.qj-settings .fold51 .qj-section{box-shadow:none;margin:0}
+.qj-settings #qj-sec-desk{scroll-margin-top:14px}
+.qj-settings .qj-nav-list{overflow:auto;max-height:calc(100vh - 305px);scrollbar-width:thin}

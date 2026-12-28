@@ -1,0 +1,45 @@
+(async()=>{
+ const wait=(n=230)=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
+ const must=(v,m)=>{if(!v)throw Error(m+' '+document.body.innerText.slice(-290))}
+ const btn=(t,root=document)=>Array.from(root.querySelectorAll('button')).find(x=>x.textContent.trim()===t)
+ const click=async(t,root=document,ms=220)=>{const b=btn(t,root);must(b&&!b.disabled,t);b.click();await wait(ms)}
+ const set=(el,v)=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}))}
+ const init=await window.qj.loadData()
+ must(init.dataDir.includes('test-profile'),'profile')
+ localStorage.setItem('qj-ai-config',JSON.stringify({baseUrl:'http://127.0.0.1:43891/v1',model:'test-local'}))
+ localStorage.setItem('zstudy.keepChat','yes')
+ localStorage.setItem('z3.restore','1')
+ const b=init.data.books[0]
+ const ask=(prompt)=>window.dispatchEvent(new CustomEvent('study:ask',{detail:{source:{label:'概率论 · 第 6 页',text:'A fair die has three even sides.',location:'6',book:b.id,subject:'概率论',topic:'等可能事件'},prompt}}))
+ ask('怎样计算概率？');await wait(640)
+ must(q('.qj-ai-send'),'AI input')
+ await click('数学笔记')
+ q('.qj-ai-send').click();await wait(900)
+ const answer=q('.qj-ai-answer')
+ const content=answer?.querySelector('[data-content51]')
+ const part=content?.querySelector('.katex')
+ must(part,'render')
+ const range=document.createRange()
+ range.selectNode(part)
+ window.getSelection().removeAllRanges();window.getSelection().addRange(range)
+ await click('保存到…',answer)
+ const area=answer.querySelector('[aria-label="保存内容"]')
+ must(area?.value.includes('\\frac')&&!area.value.includes('讲解结束'),'selection math '+area?.value)
+ await click('存为新笔记',answer,600)
+ window.getSelection().removeAllRanges()
+ await click('保存到…',answer)
+ await click('预览挖空卡',answer,700)
+ must(!q('.math-error')&&qa('.modal .katex').length,'preview')
+ await click('加入 1 张填空卡',document,1200)
+ const data=(await window.qj.loadData()).data
+ const note=data.notes.find(n=>n.title.includes('怎样计算概率'))
+ must(note?.content.includes('#zstudy-origin=')&&note.studySources[0].book===b.id,'note origin')
+ const card=data.flashcards.find(c=>c.source?.book===b.id&&c.tags?.includes('填空'))
+ must(card?.answer.includes('\\frac')&&card.source.location==='6','cloze origin')
+ window.dispatchEvent(new CustomEvent('study:ask'))
+ await wait(570)
+ must(q('.qj-ai-answer .katex'),'AI resume')
+ set(q('.qj-ai-input'),'试着换一种方法');await wait(460)
+ must(JSON.parse(localStorage.getItem('zstudy.aiDraft51')).prompt.includes('另一种')||localStorage.getItem('zstudy.aiDraft51').includes('换一种'),'draft')
+ return {note:note.title,card:card.prompt,source:card.source.label,restored:true}
+})()

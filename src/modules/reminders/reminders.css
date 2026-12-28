@@ -1,0 +1,671 @@
+/* ============================================================
+   提醒模块样式（前缀 rem- · 复用全局设计变量，深浅主题自动适配）
+   ============================================================ */
+
+/* ---------------- 页面骨架 ---------------- */
+
+.rem-page { gap: 18px; }
+
+.rem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.rem-col-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rem-col-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.rem-sec-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 2px 0; min-height: 26px; }
+.rem-sec-sub { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+
+.rem-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+.rem-count.danger { background: var(--danger-soft); color: color-mix(in srgb, var(--danger) 78%, var(--ink)); }
+
+.rem-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------------- 通知 / 托盘状态提示条 ---------------- */
+
+.rem-guard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent-soft) 78%, var(--surface)),
+    var(--glass-strong) 68%
+  );
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+.rem-guard.is-warn {
+  border-color: color-mix(in srgb, var(--warn) 36%, var(--line));
+  background: linear-gradient(115deg, var(--warn-soft), var(--glass-strong) 72%);
+}
+.rem-guard-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+}
+.rem-guard.is-warn .rem-guard-icon {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 32%, transparent);
+}
+.rem-guard-text { flex: 1 1 260px; min-width: 0; }
+.rem-guard-title { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.rem-guard-desc { font-size: 11.5px; line-height: 1.6; color: var(--ink-3); margin-top: 1px; }
+.rem-guard-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rem-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.rem-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); flex: 0 0 auto; }
+.rem-status.on .rem-status-dot { background: var(--ok); box-shadow: 0 0 0 2px var(--ok-soft); }
+.rem-status.on { color: var(--ink-2); }
+.rem-status.off { color: var(--ink-3); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.rem-status.off .rem-status-dot { background: var(--ink-3); }
+.rem-guard-btn { flex: 0 0 auto; }
+
+/* ---------------- 已错过提醒 ---------------- */
+
+.rem-missed { display: flex; flex-direction: column; gap: 10px; }
+.rem-missed-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 2px 0; }
+.rem-missed-title { color: color-mix(in srgb, var(--danger) 80%, var(--ink)); }
+.rem-missed-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--danger-soft);
+  color: color-mix(in srgb, var(--danger) 82%, var(--ink));
+  flex: 0 0 auto;
+}
+.rem-missed-note { font-size: 11.5px; color: var(--ink-3); }
+.rem-ack-all { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.rem-ack-all:hover { color: var(--accent); background: var(--accent-soft); }
+
+.rem-missed-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px 16px 14px 19px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--line));
+  background:
+    radial-gradient(120% 150% at 0% 0%, color-mix(in srgb, var(--danger) 13%, transparent), transparent 62%),
+    var(--glass-strong);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--danger) 10%, transparent), var(--shadow-sm);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  overflow: hidden;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.rem-missed-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(var(--danger), color-mix(in srgb, var(--warn) 72%, var(--danger)));
+}
+.rem-missed-card:hover {
+  border-color: color-mix(in srgb, var(--danger) 42%, var(--line));
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--danger) 14%, transparent), var(--shadow);
+}
+.rem-missed-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--danger) 82%, var(--ink));
+  background: color-mix(in srgb, var(--danger) 13%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--danger) 26%, transparent);
+}
+.rem-missed-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: color-mix(in srgb, var(--danger) 82%, var(--ink));
+}
+.rem-missed-ago { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--ink-3); }
+.rem-missed-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+.rem-actions-spacer { flex: 1 1 auto; min-width: 0; }
+
+/* ---------------- 待办 / 即将到来行 ---------------- */
+
+.rem-todo {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 13px 13px 13px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.rem-todo:hover {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.rem-todo.is-soon {
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--accent-soft) 52%, var(--glass-strong)), var(--glass-strong) 62%);
+}
+.rem-todo.is-overdue {
+  border-color: color-mix(in srgb, var(--warn) 36%, var(--line));
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--warn-soft) 62%, var(--glass-strong)), var(--glass-strong) 68%);
+}
+
+.rem-check {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.8px solid var(--line-2);
+  background: var(--surface);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.14s ease,
+    box-shadow 0.16s ease;
+}
+.rem-check:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: scale(1.07);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.rem-check:active { transform: scale(0.93); }
+
+.rem-time {
+  flex: 0 0 auto;
+  min-width: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin-top: 0;
+  line-height: 1.25;
+}
+.rem-time-main {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.rem-time-day { font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.02em; white-space: nowrap; }
+.rem-todo.is-soon .rem-time-main { color: var(--accent); }
+.rem-todo.is-soon .rem-time-day { color: color-mix(in srgb, var(--accent) 72%, var(--ink-3)); }
+.rem-todo.is-overdue .rem-time-main { color: color-mix(in srgb, var(--warn) 86%, var(--ink)); }
+.rem-todo.is-overdue .rem-time-day { color: color-mix(in srgb, var(--warn) 68%, var(--ink-3)); }
+
+.rem-main { flex: 1 1 auto; min-width: 0; }
+.rem-title-row { display: flex; align-items: center; gap: 6px 7px; flex-wrap: wrap; min-width: 0; }
+.rem-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.rem-missed-card .rem-title { font-size: 16px; }
+
+.rem-note {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rem-missed-card .rem-note { -webkit-line-clamp: 3; }
+
+.rem-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.rem-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.55;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.rem-countdown.soon { background: var(--accent-soft); color: var(--accent); }
+.rem-countdown.overdue {
+  background: var(--warn-soft);
+  color: color-mix(in srgb, var(--warn) 88%, var(--ink));
+}
+.rem-when { font-size: 11px; color: var(--ink-3); }
+.rem-actions { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; margin-left: 1px; }
+
+/* ---------------- 徽标 ---------------- */
+
+.rem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+.rem-badge.repeat { background: var(--accent-soft); color: var(--accent); }
+.rem-badge.course {
+  background: color-mix(in srgb, var(--rem-course, var(--accent)) 13%, var(--surface));
+  color: color-mix(in srgb, var(--rem-course, var(--accent)) 72%, var(--ink));
+  border: 1px solid color-mix(in srgb, var(--rem-course, var(--accent)) 26%, transparent);
+}
+.rem-badge.missed {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  color: color-mix(in srgb, var(--danger) 78%, var(--ink));
+}
+.rem-badge.live {
+  background: var(--warn-soft);
+  color: color-mix(in srgb, var(--warn) 90%, var(--ink));
+  animation: rem-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---------------- 到点高亮 ---------------- */
+
+@keyframes rem-flash-ring {
+  0%, 100% { box-shadow: var(--shadow-sm); }
+  45% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent),
+      0 14px 36px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+}
+@keyframes rem-flash-warn {
+  0%, 100% { box-shadow: 0 10px 28px color-mix(in srgb, var(--danger) 10%, transparent), var(--shadow-sm); }
+  45% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 32%, transparent),
+      0 14px 36px color-mix(in srgb, var(--danger) 16%, transparent);
+  }
+}
+@keyframes rem-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }
+
+.rem-todo.is-flash { animation: rem-flash-ring 1.3s ease-in-out 2; }
+.rem-missed-card.is-flash { animation: rem-flash-warn 1.3s ease-in-out 2; }
+
+/* ---------------- 稍后提醒 / 跳过本次 菜单 ---------------- */
+
+.rem-snooze { position: relative; display: inline-flex; }
+.rem-snooze-btn { color: var(--ink-2); }
+.rem-snooze-btn.subtle {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+.rem-snooze-btn.subtle:hover,
+.rem-snooze-btn[aria-expanded='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.rem-snooze-btn.subtle[aria-expanded='true'] { background: var(--accent-soft); color: var(--accent); }
+
+.rem-menu {
+  position: fixed;
+  z-index: 320;
+  width: 240px;
+  padding: 6px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  animation: qj-pop 0.16s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.rem-menu-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+.rem-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.rem-menu-item:hover { background: var(--accent-soft); color: var(--accent); }
+.rem-menu-item svg { flex: 0 0 auto; opacity: 0.82; }
+.rem-menu-item .rem-menu-hint {
+  margin-left: auto;
+  padding-left: 10px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.rem-menu-item:hover .rem-menu-hint { color: color-mix(in srgb, var(--accent) 72%, var(--ink-3)); }
+.rem-menu-sep { height: 1px; background: var(--line); margin: 4px 5px; }
+
+/* ---------------- 已完成 ---------------- */
+
+.rem-done-card { overflow: hidden; }
+.rem-done-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 18px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+  border-radius: var(--radius);
+  transition: background 0.15s ease;
+}
+.rem-done-head:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.rem-done-head .section-title { font-size: 15px; }
+.rem-done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.rem-chev { transition: transform 0.2s ease; }
+.rem-chev.open { transform: rotate(180deg); }
+.rem-done-list {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 12px 10px;
+  border-top: 1px solid var(--line);
+  margin-top: -2px;
+}
+.rem-done-row { display: flex; align-items: center; gap: 9px; padding: 9px 4px; border-bottom: 1px dashed var(--line); }
+.rem-done-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+.rem-done-check {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.rem-done-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ink-3) 55%, transparent);
+}
+.rem-done-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; line-height: 1.5; }
+.rem-undo-btn { color: var(--ink-2); flex: 0 0 auto; }
+
+/* ---------------- 小贴士 ---------------- */
+
+.rem-tips { display: flex; flex-direction: column; gap: 11px; }
+.rem-tip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rem-tip-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.rem-tip-list b { color: var(--ink-2); font-weight: 600; }
+.rem-tip-ico {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+}
+
+/* ---------------- 空状态 / 待办清空 ---------------- */
+
+.rem-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.rem-clear { display: flex; align-items: center; gap: 13px; padding: 16px 18px; flex-wrap: wrap; }
+.rem-clear-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.rem-clear-title { font-family: var(--font-serif); font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.rem-clear-desc { font-size: 11.5px; line-height: 1.6; color: var(--ink-3); margin-top: 2px; }
+
+/* ---------------- 新建 / 编辑弹窗 ---------------- */
+
+.rem-form { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.rem-req { color: var(--danger); font-weight: 700; }
+.rem-form .seg { align-self: flex-start; }
+
+.rem-form-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 10px; }
+.rem-form-subfield { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.rem-sub-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink-3); }
+.rem-sub-label svg { opacity: 0.8; }
+
+.rem-form-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 1px; }
+.rem-quick-label { font-size: 11px; color: var(--ink-3); margin-right: 1px; }
+.rem-form-quick .chip { height: 25px; padding: 0 9px; font-size: 11px; gap: 4px; }
+
+.rem-form-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 1px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--line-2);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.rem-form-preview svg { flex: 0 0 auto; margin-top: 1px; }
+.rem-form-preview.ok {
+  border-style: solid;
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: color-mix(in srgb, var(--accent) 78%, var(--ink));
+}
+.rem-form-preview.warn {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--warn) 36%, transparent);
+  background: var(--warn-soft);
+  color: color-mix(in srgb, var(--warn) 84%, var(--ink));
+}
+
+.rem-form-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--danger) 82%, var(--ink));
+  margin-top: 1px;
+}
+.rem-form .input[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 14%, transparent);
+}
+.rem-note-input { min-height: 76px; }
+.rem-link-btn {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  color: var(--accent);
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rem-link-btn:hover { color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+
+.rem-course-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 1px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.rem-course-swatch { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.rem-course-name { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink-2); }
+.rem-course-meta { overflow-wrap: anywhere; }
+
+.rem-form-footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  padding: 0 2px;
+}
+.rem-form-footnote svg { flex: 0 0 auto; margin-top: 2px; }
+
+/* ---------------- 键盘焦点 ---------------- */
+
+.rem-page button:focus-visible,
+.rem-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rem-menu-item:focus-visible { outline-offset: -2px; }
+
+/* ---------------- 响应式 ---------------- */
+
+@media (max-width: 1280px) {
+  .rem-grid { grid-template-columns: minmax(0, 1fr); }
+  .rem-col-side { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .rem-col-side > * { flex: 1 1 320px; }
+}
+
+@media (max-width: 860px) {
+  .rem-todo { flex-wrap: wrap; }
+  .rem-actions { width: 100%; justify-content: flex-end; margin-top: 2px; }
+  .rem-missed-icon { display: none; }
+  .rem-missed-card { padding-left: 16px; }
+  .rem-guard-chips { width: 100%; }
+}

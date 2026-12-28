@@ -1,0 +1,137 @@
+{
+  "schema": "zstudy-companion-pack/v2",
+  "id": "whale-maid",
+  "name": "大肥鱼",
+  "subtitle": "Q 版蓝鲸女仆 · 立绘与透明动画",
+  "version": "3.0.0",
+  "kind": "hybrid",
+  "anchor": "bottom-center",
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "preview": "poses/peek.webp",
+  "poses": {
+    "idle": {
+      "label": "待机微笑",
+      "group": "daily",
+      "image": "poses/idle.webp",
+      "blink": "poses/idle_blink.webp"
+    },
+    "curious": {
+      "label": "歪头好奇",
+      "group": "daily",
+      "image": "poses/curious.webp",
+      "blink": "poses/curious_blink.webp"
+    },
+    "drift": {
+      "label": "放空发呆",
+      "group": "daily",
+      "image": "poses/drift.webp"
+    },
+    "hello": {
+      "label": "挥手招呼",
+      "group": "social",
+      "image": "poses/hello.webp",
+      "video": "motion/hello.webm",
+      "loop": false
+    },
+    "study": {
+      "label": "认真看书",
+      "group": "study",
+      "image": "poses/study.webp",
+      "blink": "poses/study_blink.webp",
+      "video": "motion/study.webm",
+      "loop": true
+    },
+    "write": {
+      "label": "低头记笔记",
+      "group": "study",
+      "image": "poses/write.webp",
+      "blink": "poses/write_blink.webp",
+      "video": "motion/write.webm",
+      "loop": true
+    },
+    "think": {
+      "label": "托腮思考",
+      "group": "study",
+      "image": "poses/think.webp",
+      "blink": "poses/think_blink.webp"
+    },
+    "lookup": {
+      "label": "放大镜查资料",
+      "group": "study",
+      "image": "poses/lookup.webp"
+    },
+    "idea": {
+      "label": "灵光一闪",
+      "group": "study",
+      "image": "poses/idea.webp"
+    },
+    "happy": {
+      "label": "抱鲸开心",
+      "group": "emotion",
+      "image": "poses/happy.webp",
+      "video": "motion/happy.webm",
+      "loop": false
+    },
+    "celebrate": {
+      "label": "欢呼雀跃",
+      "group": "emotion",
+      "image": "poses/celebrate.webp",
+      "video": "motion/celebrate.webm",
+      "loop": false
+    },
+    "cheer": {
+      "label": "握拳加油",
+      "group": "emotion",
+      "image": "poses/cheer.webp"
+    },
+    "shy": {
+      "label": "捧脸害羞",
+      "group": "emotion",
+      "image": "poses/shy.webp"
+    },
+    "pout": {
+      "label": "委屈嘟嘴",
+      "group": "emotion",
+      "image": "poses/pout.webp"
+    },
+    "rest": {
+      "label": "端杯喝茶",
+      "group": "cozy",
+      "image": "poses/rest.webp",
+      "blink": "poses/rest_blink.webp"
+    },
+    "snack": {
+      "label": "吃小点心",
+      "group": "cozy",
+      "image": "poses/snack.webp",
+      "blink": "poses/snack_blink.webp",
+      "video": "motion/snack.webm",
+      "loop": true
+    },
+    "sleep": {
+      "label": "抱枕打盹",
+      "group": "cozy",
+      "image": "poses/sleep.webp",
+      "video": "motion/sleep.webm",
+      "loop": true
+    },
+    "drag": {
+      "label": "被拎起来",
+      "group": "physics",
+      "image": "poses/drag.webp"
+    },
+    "landing": {
+      "label": "软萌落地",
+      "group": "physics",
+      "image": "poses/landing.webp"
+    },
+    "peek": {
+      "label": "探头偷看",
+      "group": "dock",
+      "image": "poses/peek.webp"
+    }
+  }
+}

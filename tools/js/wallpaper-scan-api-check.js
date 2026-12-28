@@ -1,0 +1,1 @@
+﻿(async()=>{const r=await window.qj.scanWallpaperFolder("__default__");const e=r.entries||[];return JSON.stringify({cnt:e.length,low:e.filter(x=>x.lowRes).length,high:e.filter(x=>!x.lowRes&&x.kind==="image").map(x=>x.name+" "+x.width+"x"+x.height),lowNames:e.filter(x=>x.lowRes).map(x=>x.name+" "+x.width+"x"+x.height)});})()

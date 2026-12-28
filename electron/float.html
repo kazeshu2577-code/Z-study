@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8" /><meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'self'; style-src 'unsafe-inline'"
+/><title>Z-study · 随手记</title>
+<style>
+  body {
+    background: #eff4ef;
+    color: #163c36;
+    font: 14px 'Microsoft YaHei';
+    display: grid;
+    gap: 12px;
+    grid-template-rows: auto 1fr auto;
+    height: calc(100vh - 36px);
+    margin: 18px;
+  }
+  button,
+  textarea {
+    border: 1px solid #c9dcd4;
+    color: inherit;
+    padding: 10px;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+  }
+  textarea {
+    resize: none;
+    cursor: text;
+    font: inherit;
+    line-height: 1.65;
+  }
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  b {
+    font: 600 23px Georgia;
+  }
+  #save {
+    background: #126759;
+    color: white;
+  }
+</style>
+<div><b>25:00</b><label><input id="minutes" title="专注时长，1 到 180 分钟" type="number" min="1" max="180" value="25" style="width:44px"/> 分</label><button id="toggle">开始专注</button><button id="reset">重置</button></div>
+<textarea maxlength="30000" placeholder="随手记下视频里的重点…"></textarea>
+<div><small>本机草稿</small><button id="save">保存为笔记</button></div>
+<script src="float.js"></script>

@@ -1,0 +1,101 @@
+{
+  "name": "z-study",
+  "productName": "Z-study 2",
+  "version": "5.1.1",
+  "description": "Z-study · 个人学习空间 — 笔记、电子书、课程表、提醒一站式本地学习软件",
+  "main": "electron/main.cjs",
+  "author": "Z-study Contributors",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "build": "node tools/prepare-pdfjs-assets.mjs && vite build",
+    "start": "electron .",
+    "dev": "node tools/prepare-pdfjs-assets.mjs && vite build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc src/lib/logic.ts src/types.ts --outDir build/test-out --module commonjs --target es2022 --skipLibCheck --moduleResolution node --esModuleInterop --noEmit false && node test/logic.test.mjs && node test/study.cjs && node test/exam.cjs && node test/v3.cjs && node test/v4.cjs && node test/pages41.cjs && node test/upgrade43.cjs && node test/storage44.cjs && node test/companion46.cjs && node test/companion48.cjs && node test/upgrade51.cjs && node test/upgrade511.cjs && node test/diagnostics.cjs",
+    "verify": "node tools/verify.mjs",
+    "verify:full": "node tools/verify.mjs --full",
+    "dist": "npm run build && electron-builder --win portable",
+    "dist:setup": "npm run build && electron-builder --win nsis",
+    "test:e2e": "npm run build && node tools/e2e-smoke.mjs",
+    "dist:dir": "npm run build && electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.zstudy.desktop2",
+    "productName": "Z-study 2",
+    "copyright": "Z-study",
+    "artifactName": "Z-study-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Z-study-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Z-study 5.1 - 学习中心",
+      "artifactName": "Z-study-${version}-setup.${ext}"
+    },
+    "compression": "normal",
+    "extraResources": [
+      {
+        "from": "resources/mood-v1",
+        "to": "mood-v1",
+        "filter": [
+          "model_quantized.onnx",
+          "tokenizer.json",
+          "NOTICE.txt",
+          "LICENSE.txt"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "epubjs": "^0.3.93",
+    "immer": "11.2.15",
+    "jszip": "^3.10.2",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.92.0",
+    "marked": "^18.4.2",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-fsrs": "6.0.1",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3"
+  }
+}

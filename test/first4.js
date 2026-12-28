@@ -1,0 +1,1 @@
+(async()=>{const wait=()=>new Promise(r=>setTimeout(r,1200));document.querySelector('.quest30 button.btn.ghost')?.click();await wait();return [document.body.innerText.slice(0,90),document.querySelector('.content')?.scrollWidth]})()

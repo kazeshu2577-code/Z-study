@@ -1,0 +1,27 @@
+.app-shell:has(.qj-reader[data-immersive=true]) > .sidebar,
+.app-shell:has(.qj-reader[data-immersive=true]) > .main > .topbar,
+.qj-reader[data-immersive=true] .z-pdf,
+.qj-reader[data-immersive=true] .qj-pdf-tools51 { display:none; }
+.qj-reader[data-immersive=true] .tabs30 {
+ position:absolute;top:0;left:0;right:0;height:43px;z-index:25;
+ justify-content:flex-end;background:transparent;border:0;
+ opacity:0;transition:opacity .16s ease;
+}
+.qj-reader[data-immersive=true] .qj-rtop {
+ position:absolute;left:0;right:0;top:43px;z-index:24;
+ box-shadow:0 10px 24px #182b3d17;
+ transform:translateY(-160%);opacity:0;
+ transition:opacity .16s ease,transform .16s ease;
+}
+.qj-reader[data-immersive=true]:is([data-tools=true],:has(.tabs30:hover,.qj-rtop:hover,.tabs30 :focus-visible,.qj-rtop:focus-within)) .qj-rtop {
+ transform:none;opacity:1;
+}
+.qj-reader[data-immersive=true]:is([data-tools=true],:has(.tabs30:hover,.qj-rtop:hover,.tabs30 :focus-visible,.qj-rtop:focus-within)) .tabs30 {
+ opacity:1;background:var(--r-glass-strong)
+}
+.qj-reader[data-immersive=true] .tabs30:not(:hover):not(:focus-within){opacity:.35}
+.qj-reader[data-immersive=true] .tabs30 button{background:var(--r-glass-strong)}
+.qj-reader[data-immersive=true] .tabs30:not(:hover) {pointer-events:none}
+.qj-reader[data-immersive=true] .tabs30 button,.qj-reader[data-immersive=true] .tabs30::before{pointer-events:auto}
+.qj-reader[data-immersive=true] .tabs30::before{content:'';position:absolute;inset:0 0 auto;height:10px}
+@media(prefers-reduced-motion:reduce){.qj-reader[data-immersive=true] :is(.tabs30,.qj-rtop){transition:none}}
