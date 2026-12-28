@@ -41,6 +41,119 @@ const LEGACY_VERSION_FILES = new Set([
 
 const TECH_NUMBER_BASENAMES = new Set(['base64', 'sha256', 'sha512', 'utf8', 'md5', 'i18n']);
 
+const PRIVACY_SCAN_DIRS = ['src', 'electron', 'tools', 'test', 'build', 'docs', '.github', 'public'];
+const PRIVACY_SCAN_ROOT_FILES = ['AGENTS.md', 'README.md', 'LICENSE-ASSETS.md', 'package.json', 'vite.config.mts', 'tsconfig.json'];
+const FORBIDDEN_REPO_EXTS = new Set([
+  '.sqlite',
+  '.db',
+  '.qjpack',
+  '.pyc',
+  '.wav',
+  '.mp3',
+  '.ogg',
+  '.m4a',
+  '.flac',
+  '.safetensors',
+  '.pem',
+  '.key',
+  '.env',
+]);
+const TEXT_SCAN_EXTS = new Set([
+  '.ts',
+  '.tsx',
+  '.js',
+  '.jsx',
+  '.cjs',
+  '.mjs',
+  '.mts',
+  '.json',
+  '.md',
+  '.txt',
+  '.css',
+  '.html',
+  '.ps1',
+  '.py',
+  '.yml',
+  '.yaml',
+]);
+const PRIVACY_CONTENT_EXEMPT = new Set([
+  'electron/diagnostics.cjs',
+  'test/diagnostics.cjs',
+  'tools/verify.mjs',
+]);
+
+function collectPrivacyCandidates() {
+  const res = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  if (res.status === 0 && typeof res.stdout === 'string') {
+    return res.stdout
+      .split('\0')
+      .filter(Boolean)
+      .filter((rel) => fs.existsSync(path.join(ROOT, rel)));
+  }
+  const fallback = [];
+  for (const dir of PRIVACY_SCAN_DIRS) {
+    for (const rel of walkFiles(dir)) {
+      if (/^(?:public\/pdfjs\/|build\/(?:test-|album-test-|case-|regression51-|index511-|shots\/))/.test(rel)) {
+        continue;
+      }
+      fallback.push(rel);
+    }
+  }
+  for (const rel of PRIVACY_SCAN_ROOT_FILES) {
+    if (fs.existsSync(path.join(ROOT, rel))) fallback.push(rel);
+  }
+  return fallback;
+}
+
+function checkPrivacyGuardrails(errors) {
+  const candidates = collectPrivacyCandidates();
+
+  const secretRules = [
+    {
+      label: 'hardcoded Windows user path',
+      re: /[A-Za-z]:\\+Users\\+(?!<USER>|<user>|<你>|<真实用户名>|张三|Alice|Bob|Carol|User\b|username\b|YourName\b|example\b)[^\\\s"'`>)\]]+/gi,
+    },
+    {
+      label: 'hardcoded POSIX user path',
+      re: /(?:^|[\s"'`(=])\/(?:Users|home)\/(?!<USER>|<user>|<你>|<真实用户名>|alice|bob|carol|user\b|username\b|yourname\b|example\b)[^/\s"'`>)\]]+/gi,
+    },
+    {
+      label: 'GitHub token',
+      re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b/g,
+    },
+    {
+      label: 'API secret key (sk-...)',
+      re: /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/g,
+    },
+    {
+      label: 'private key block',
+      re: /-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/g,
+    },
+  ];
+
+  for (const rel of candidates) {
+    const ext = path.extname(rel).toLowerCase();
+    const base = path.basename(rel).toLowerCase();
+    if (FORBIDDEN_REPO_EXTS.has(ext) || base === '.env' || base.startsWith('.env.')) {
+      errors.push(`Forbidden private/binary artifact in workspace "${rel}" (violates AGENTS.md §1.2).`);
+      continue;
+    }
+    if (!TEXT_SCAN_EXTS.has(ext) || PRIVACY_CONTENT_EXEMPT.has(rel)) continue;
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    for (const rule of secretRules) {
+      rule.re.lastIndex = 0;
+      const m = rule.re.exec(text);
+      if (m) {
+        errors.push(`Potential privacy leak (${rule.label}) in "${rel}" — sanitize before commit/push (AGENTS.md §1.2).`);
+      }
+    }
+  }
+}
+
 function walkFiles(relDir, out = []) {
   const absDir = path.join(ROOT, relDir);
   if (!fs.existsSync(absDir)) return out;
@@ -187,6 +300,9 @@ function checkGuardrails() {
       `Files over 700-line soft cap (${oversized.length} legacy files; extract submodules before expanding): ${oversized.join(', ')}`,
     );
   }
+
+  // 6. Open-source privacy & secret leak guardrails (AGENTS.md §1.2)
+  checkPrivacyGuardrails(errors);
 
   for (const w of warnings) console.log(`INFO: ${w}`);
   if (errors.length > 0) {
